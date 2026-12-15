@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "configVersion": 1,
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "message": "",
+  "maintenance": false,
+  "defaultServerId": "server-1",
+  "servers": [
+    {
+      "id": "server-1",
+      "name": "Server 1",
+      "mode": "ssh_http_proxy",
+      "ssh": {
+        "host": "ssh.example.com",
+        "port": 22,
+        "username": "REPLACE_WITH_RESTRICTED_SSH_USERNAME",
+        "password": "REPLACE_WITH_RESTRICTED_SSH_PASSWORD",
+        "hostKeySha256": null,
+        "connectTimeoutMs": 15000,
+        "keepaliveSeconds": 30
+      },
+      "httpProxy": {
+        "enabled": true,
+        "host": "proxy.example.com",
+        "port": 8080,
+        "username": null,
+        "password": null
+      },
+      "payload": {
+        "template": "CONNECT [host]:[port] [protocol][crlf]Host: [host]:[port][crlf]Proxy-Connection: keep-alive[crlf][crlf]"
+      },
+      "dns": {
+        "mode": "mapdns"
+      },
+      "vpn": {
+        "ipv6": "capture"
+      }
+    }
+  ]
+}
